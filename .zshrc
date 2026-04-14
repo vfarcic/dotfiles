@@ -5,7 +5,7 @@ setopt HIST_IGNORE_ALL_DUPS
 
 # Devbox
 DEVBOX_NO_PROMPT=true
-USE_VALS=true
+export USE_VALS=true
 eval "$(devbox global shellenv --init-hook)"
 
 # Git
@@ -66,10 +66,8 @@ alias kubectl='kubecolor'
 export PATH="$HOME/go/bin:$PATH"
 export PATH="/usr/local/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-alias claude="/Users/viktorfarcic/.claude/local/claude"
+export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Google Cloud SDK
 source "/opt/homebrew/share/google-cloud-sdk/path.zsh.inc"
 source "/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc"
-
-export USE_VALS=true
