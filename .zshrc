@@ -3,10 +3,14 @@ compinit
 
 setopt HIST_IGNORE_ALL_DUPS
 
-# Devbox
+# Devbox global packages (starship, thefuck, zoxide, etc.)
 DEVBOX_NO_PROMPT=true
 export USE_VALS=true
 eval "$(devbox global shellenv --init-hook)"
+# devbox 0.17.4 exports DEVBOX_SHELL_ENABLED=1 here, which makes an explicit
+# `devbox shell` fail with a shell-inception error. Clear it so PATH stays set
+# but `devbox shell` still works.
+unset DEVBOX_SHELL_ENABLED
 
 # Git
 LANG=en_US.UTF-8
@@ -71,3 +75,13 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 # Google Cloud SDK
 source "/opt/homebrew/share/google-cloud-sdk/path.zsh.inc"
 source "/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc"
+
+# alias claude="/Users/viktorfarcic/.claude/local/claude"
+
+# Fix problematic PAGER setting
+export PAGER="less"
+
+# Task Master aliases added on 6/28/2025
+alias tm='task-master'
+alias taskmaster='task-master'
+export PATH="$HOME/.local/bin:$PATH"
