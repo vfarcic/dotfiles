@@ -72,9 +72,10 @@ export PATH="/usr/local/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.npm-global/bin:$PATH"
 
-# Google Cloud SDK
-source "/opt/homebrew/share/google-cloud-sdk/path.zsh.inc"
-source "/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc"
+# Google Cloud SDK (only if installed on this machine)
+GCLOUD_SDK="/opt/homebrew/share/google-cloud-sdk"
+[ -f "$GCLOUD_SDK/path.zsh.inc" ] && source "$GCLOUD_SDK/path.zsh.inc"
+[ -f "$GCLOUD_SDK/completion.zsh.inc" ] && source "$GCLOUD_SDK/completion.zsh.inc"
 
 # alias claude="/Users/viktorfarcic/.claude/local/claude"
 
